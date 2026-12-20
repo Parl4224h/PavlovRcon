@@ -1008,6 +1008,22 @@ public static class RconClientExtensions
     }
 
     /// <summary>
+    ///     Enables or disables bots. When enabled, bots fill the server to the player limit.
+    /// </summary>
+    /// <param name="client">The RconClient instance used to send the command.</param>
+    /// <param name="enabled">Whether to enable bots on the server.</param>
+    /// <param name="cancellationToken">A cancellation token that can be used to cancel the operation.</param>
+    /// <returns>The result of the operation as a <see cref="RconOkResponse" />.</returns>
+    public static Task<RconOkResponse> SetBotsEnabled(
+        this IRconClient client,
+        bool enabled,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return client.SendCommandAsync(new SetBotsEnabled(enabled), cancellationToken);
+    }
+
+    /// <summary>
     ///     Sets cash for a player.
     /// </summary>
     /// <param name="client">The RconClient instance used to send the command.</param>
